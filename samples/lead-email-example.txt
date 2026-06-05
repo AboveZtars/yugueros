@@ -1,0 +1,14 @@
+Asunto: Nuevo lead Inmovilla/eXp - Ref. EXP-12345
+De: notificaciones@example.invalid
+Para: rafael@molina-aquino.com
+
+Nombre: Maria Garcia Lopez
+Telefono: +34 612 345 678
+Email: maria.garcia@example.com
+Referencia: EXP-12345
+Fuente: Inmovilla/eXp
+Operacion: Compra
+Tipo inmueble: Piso
+
+Mensaje:
+Estoy interesada en visitar el piso de la referencia EXP-12345 esta semana.

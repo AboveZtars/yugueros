@@ -1,0 +1,113 @@
+{
+  "name": "Piloto Gmail IMAP leads to Node SQLite",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "Configure before activating:\n1. Create IMAP credentials for rafael@molina-aquino.com.\n2. Start the Node/TypeScript backend so n8n can call DASHBOARD_API_BASE_URL.\n3. Set DASHBOARD_API_BASE_URL if the backend is not reachable at http://host.docker.internal:5174.\n4. Test with samples/lead-email-example.txt.\n\nNo scraping. No Inmovilla API. No bidirectional sync. Leads are stored by the Node backend in SQLite.",
+        "height": 280,
+        "width": 360
+      },
+      "id": "6c4f5f14-52a1-4cf4-a6c8-0a868e3c2d11",
+      "name": "Pilot Notes",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -760,
+        -260
+      ]
+    },
+    {
+      "parameters": {
+        "mailbox": "={{$env.GMAIL_IMAP_MAILBOX || 'Inmovilla-Leads'}}",
+        "postProcessAction": "nothing",
+        "format": "resolved",
+        "options": {}
+      },
+      "id": "e4c8626e-686c-4f89-b2aa-8fd6f2df3601",
+      "name": "Email Trigger (IMAP)",
+      "type": "n8n-nodes-base.emailReadImap",
+      "typeVersion": 2,
+      "position": [
+        -760,
+        80
+      ],
+      "notes": "Assign the real Gmail/Google Workspace IMAP credential in n8n. Use the Inmovilla-Leads label/folder only."
+    },
+    {
+      "parameters": {
+        "jsCode": "function textFromEmail(json) {\n  const raw = json.text || json.textPlain || json.body || json.html || '';\n  return String(raw)\n    .replace(/<style[\\s\\S]*?<\\/style>/gi, ' ')\n    .replace(/<script[\\s\\S]*?<\\/script>/gi, ' ')\n    .replace(/<br\\s*\\/?\\s*>/gi, '\\n')\n    .replace(/<[^>]+>/g, ' ')\n    .replace(/&nbsp;/gi, ' ')\n    .replace(/&amp;/gi, '&')\n    .replace(/\\r/g, '')\n    .replace(/[ \\t]+/g, ' ')\n    .replace(/\\n{3,}/g, '\\n\\n')\n    .trim();\n}\n\nfunction findLabel(text, labels) {\n  const escaped = labels.map((label) => label.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&')).join('|');\n  const re = new RegExp('(?:^|\\\\n)\\\\s*(?:' + escaped + ')\\\\s*[:\\-]\\\\s*(.+)', 'i');\n  const match = text.match(re);\n  return match ? match[1].trim() : '';\n}\n\nfunction findEmail(text) {\n  const match = text.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}/i);\n  return match ? match[0].toLowerCase() : '';\n}\n\nfunction findPhone(text) {\n  const labelled = findLabel(text, ['Telefono', 'Teléfono', 'Tel', 'Movil', 'Móvil', 'Phone']);\n  const source = labelled || text;\n  const match = source.match(/(?:\\+34\\s*)?(?:[6789][\\s.-]*){1}(?:\\d[\\s.-]*){8}/);\n  return match ? match[0] : '';\n}\n\nfunction normalizePhone(phone) {\n  const digits = String(phone || '').replace(/\\D/g, '');\n  if (!digits) return '';\n  if (digits.length === 11 && digits.startsWith('34')) return '+' + digits;\n  if (digits.length === 9) return '+34' + digits;\n  if (digits.length > 9 && digits.startsWith('34')) return '+' + digits;\n  return digits;\n}\n\nfunction detectSource(text) {\n  const checks = [\n    ['Idealista', /idealista/i],\n    ['Fotocasa', /fotocasa/i],\n    ['Pisos.com', /pisos\\.com/i],\n    ['Inmovilla/eXp', /inmovilla|\\bexp\\b/i],\n    ['Cartel', /cartel/i],\n    ['Referido', /referid[oa]/i]\n  ];\n  for (const [name, re] of checks) {\n    if (re.test(text)) return name;\n  }\n  return findLabel(text, ['Fuente', 'Origen']) || 'Otro';\n}\n\nfunction detectOperation(text) {\n  if (/alquiler|alquilar|renta/i.test(text)) return 'Alquiler';\n  if (/venta|vender|vendo|propietario/i.test(text)) return 'Venta';\n  if (/compra|comprar|interesad[oa]/i.test(text)) return 'Compra';\n  return findLabel(text, ['Operacion', 'Operación']) || 'Desconocido';\n}\n\nfunction detectType(text) {\n  if (/chalet/i.test(text)) return 'Chalet';\n  if (/local/i.test(text)) return 'Local';\n  if (/terreno|solar|parcela/i.test(text)) return 'Terreno';\n  if (/piso|apartamento|vivienda/i.test(text)) return 'Piso';\n  return findLabel(text, ['Tipo inmueble', 'Tipo de inmueble', 'Inmueble']) || 'Sin tipo';\n}\n\nfunction simpleHash(value) {\n  let hash = 5381;\n  const input = String(value || '').toLowerCase();\n  for (let i = 0; i < input.length; i++) {\n    hash = ((hash << 5) + hash) + input.charCodeAt(i);\n    hash = hash & 0xffffffff;\n  }\n  return 'lead_' + (hash >>> 0).toString(16);\n}\n\nreturn items.map((item) => {\n  const emailJson = item.json || {};\n  const body = textFromEmail(emailJson);\n  const subject = emailJson.subject || '';\n  const combined = `${subject}\\n${body}`;\n  const email = findEmail(combined);\n  const phone = normalizePhone(findPhone(combined));\n  const reference = findLabel(combined, ['Referencia', 'Ref.', 'Ref', 'Inmueble', 'Propiedad', 'ID']);\n  const name = findLabel(combined, ['Nombre', 'Cliente', 'Contacto', 'Interesado', 'Interesada']) || emailJson.from?.value?.[0]?.name || '';\n  const messageId = emailJson.messageId || emailJson.messageID || emailJson.headers?.['message-id'] || '';\n  const receivedAt = emailJson.date || new Date().toISOString();\n  const dedupeSource = (email || phone || reference)\n    ? [email, phone, reference].filter(Boolean).join('|')\n    : [messageId, receivedAt, name].filter(Boolean).join('|');\n  const hash = simpleHash(dedupeSource);\n\n  return {\n    json: {\n      nombre_completo: name,\n      telefono_1: phone,\n      email,\n      referencia: reference,\n      fuente: detectSource(combined),\n      operacion: detectOperation(combined),\n      tipo_inmueble: detectType(combined),\n      notas: body.slice(0, 5000),\n      origen_importacion: 'Email Inmovilla/eXp',\n      email_message_id: messageId,\n      hash_dedupe: hash,\n      estado_lead: (email || phone) ? 'Nuevo' : 'Revisar',\n      fecha_recepcion: receivedAt,\n      ultima_actualizacion: new Date().toISOString(),\n      dedupe_source: dedupeSource,\n      original_subject: subject\n    }\n  };\n});"
+      },
+      "id": "6259cf50-69da-40ce-bde8-13f1fac7e40a",
+      "name": "Parse Lead",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -480,
+        80
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{($env.DASHBOARD_API_BASE_URL || 'http://host.docker.internal:5174') + '/api/leads'}}",
+        "authentication": "none",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{$json}}",
+        "options": {}
+      },
+      "id": "9c7ce5a1-6da8-4c2a-b70f-sqlite-lead-upsert",
+      "name": "Upsert Lead in Node API",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -180,
+        80
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Email Trigger (IMAP)": {
+      "main": [
+        [
+          {
+            "node": "Parse Lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Lead": {
+      "main": [
+        [
+          {
+            "node": "Upsert Lead in Node API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "node-sqlite-leads-v1",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "id": "pilot-gmail-imap-node-sqlite",
+  "tags": []
+}

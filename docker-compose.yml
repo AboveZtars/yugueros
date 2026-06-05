@@ -1,0 +1,40 @@
+name: inmovilla-automation-pilot
+
+services:
+  baserow-legacy:
+    profiles:
+      - legacy-baserow
+    image: ${BASEROW_IMAGE:-baserow/baserow:2.2.2}
+    container_name: inmovilla-baserow-legacy
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${BASEROW_PORT:-8080}:80"
+    environment:
+      BASEROW_PUBLIC_URL: ${BASEROW_PUBLIC_URL:-http://localhost:8080}
+      TZ: ${TZ:-Europe/Madrid}
+    volumes:
+      - ./data/baserow:/baserow/data
+
+  n8n:
+    image: ${N8N_IMAGE:-docker.n8n.io/n8nio/n8n:2.15.0}
+    container_name: inmovilla-n8n
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${N8N_PORT:-5678}:5678"
+    environment:
+      TZ: ${TZ:-Europe/Madrid}
+      GENERIC_TIMEZONE: ${GENERIC_TIMEZONE:-Europe/Madrid}
+      N8N_HOST: ${N8N_HOST:-localhost}
+      N8N_PORT: 5678
+      N8N_PROTOCOL: ${N8N_PROTOCOL:-http}
+      WEBHOOK_URL: ${WEBHOOK_URL:-http://localhost:5678/}
+      N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY:-change-me-local-only-32-characters}
+      N8N_SECURE_COOKIE: ${N8N_SECURE_COOKIE:-false}
+      N8N_DIAGNOSTICS_ENABLED: ${N8N_DIAGNOSTICS_ENABLED:-false}
+      N8N_PERSONALIZATION_ENABLED: ${N8N_PERSONALIZATION_ENABLED:-false}
+      N8N_BLOCK_ENV_ACCESS_IN_NODE: ${N8N_BLOCK_ENV_ACCESS_IN_NODE:-false}
+      N8N_API_KEY: ${N8N_API_KEY:-}
+      DASHBOARD_API_BASE_URL: ${DASHBOARD_API_BASE_URL:-http://host.docker.internal:5174}
+      GMAIL_IMAP_MAILBOX: ${GMAIL_IMAP_MAILBOX:-Inmovilla-Leads}
+    volumes:
+      - ./data/n8n:/home/node/.n8n

@@ -1,0 +1,120 @@
+CREATE TABLE IF NOT EXISTS clientes (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  legacy_baserow_id INTEGER UNIQUE,
+  nombre_origen_excel TEXT,
+  nombre_origen_excel_raw TEXT,
+  nombre_completo TEXT,
+  telefono_1 TEXT,
+  telefono_2 TEXT,
+  email TEXT,
+  categoria_cliente TEXT,
+  rol_detectado TEXT,
+  tipo_inmueble TEXT,
+  zona_o_referencia_texto TEXT,
+  organizacion TEXT,
+  fuente TEXT,
+  notas TEXT,
+  ano_origen TEXT,
+  origen_importacion TEXT,
+  telefono_2_raw_excel TEXT,
+  tipo_inmueble_raw_excel TEXT,
+  categoria_raw_excel TEXT,
+  needs_review INTEGER DEFAULT 0,
+  review_reason TEXT,
+  hash_dedupe TEXT UNIQUE,
+  excel_row_number TEXT,
+  fecha_importacion TEXT,
+  referencia TEXT,
+  operacion TEXT,
+  email_message_id TEXT,
+  estado_lead TEXT,
+  fecha_recepcion TEXT,
+  ultima_actualizacion TEXT,
+  dedupe_source TEXT,
+  original_subject TEXT,
+  created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+  updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+);
+
+CREATE INDEX IF NOT EXISTS idx_clientes_hash_dedupe ON clientes(hash_dedupe);
+CREATE INDEX IF NOT EXISTS idx_clientes_email ON clientes(email);
+CREATE INDEX IF NOT EXISTS idx_clientes_telefono_1 ON clientes(telefono_1);
+CREATE INDEX IF NOT EXISTS idx_clientes_fecha_importacion ON clientes(fecha_importacion);
+
+CREATE TABLE IF NOT EXISTS propiedades (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  legacy_baserow_id INTEGER UNIQUE,
+  referencia TEXT NOT NULL UNIQUE,
+  titulo TEXT NOT NULL,
+  operacion TEXT,
+  tipo_inmueble TEXT,
+  estado_publicacion TEXT,
+  precio REAL,
+  precio_m2 REAL,
+  superficie_construida_m2 REAL,
+  superficie_util_m2 REAL,
+  habitaciones REAL,
+  banos REAL,
+  planta REAL,
+  exterior INTEGER DEFAULT 0,
+  ascensor INTEGER DEFAULT 0,
+  garaje INTEGER DEFAULT 0,
+  garaje_incluido_precio INTEGER DEFAULT 0,
+  trastero INTEGER DEFAULT 0,
+  terraza INTEGER DEFAULT 0,
+  balcon INTEGER DEFAULT 0,
+  jardin INTEGER DEFAULT 0,
+  amueblado INTEGER DEFAULT 0,
+  armarios_empotrados INTEGER DEFAULT 0,
+  patio INTEGER DEFAULT 0,
+  estado_vivienda TEXT,
+  orientacion TEXT,
+  calefaccion_tipo TEXT,
+  calefaccion_combustible TEXT,
+  gastos_comunidad_mes REAL,
+  certificado_energetico_estado TEXT,
+  caracteristicas_destacadas TEXT,
+  direccion TEXT,
+  barrio TEXT,
+  ciudad TEXT,
+  provincia TEXT,
+  zona_texto TEXT,
+  descripcion TEXT,
+  url_publica TEXT,
+  fuente TEXT,
+  fecha_actualizacion_portal TEXT,
+  multimedia_fotos_count REAL,
+  imagenes_urls TEXT,
+  tiene_plano INTEGER DEFAULT 0,
+  tiene_video INTEGER DEFAULT 0,
+  tiene_tour_virtual INTEGER DEFAULT 0,
+  ultima_sync TEXT,
+  needs_review INTEGER DEFAULT 0,
+  review_reason TEXT,
+  wordpress_post_id INTEGER,
+  wordpress_url TEXT,
+  wordpress_media_ids TEXT,
+  sync_wordpress INTEGER DEFAULT 0,
+  last_wordpress_sync TEXT,
+  wordpress_sync_error TEXT,
+  created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+  updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+);
+
+CREATE INDEX IF NOT EXISTS idx_propiedades_referencia ON propiedades(referencia);
+CREATE INDEX IF NOT EXISTS idx_propiedades_wordpress_post_id ON propiedades(wordpress_post_id);
+CREATE INDEX IF NOT EXISTS idx_propiedades_estado_publicacion ON propiedades(estado_publicacion);
+CREATE INDEX IF NOT EXISTS idx_propiedades_operacion ON propiedades(operacion);
+
+CREATE TABLE IF NOT EXISTS interacciones (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  legacy_baserow_id INTEGER UNIQUE,
+  lead TEXT,
+  fecha TEXT,
+  tipo_evento TEXT,
+  descripcion TEXT,
+  origen TEXT,
+  created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+);
+
+CREATE INDEX IF NOT EXISTS idx_interacciones_fecha ON interacciones(fecha);

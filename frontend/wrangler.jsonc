@@ -1,0 +1,27 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "crm-practicas-dashboard",
+  "main": "./cloudflare/worker.ts",
+  "compatibility_date": "2026-05-29",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "crm-practicas-db",
+      "database_id": "02b23b62-826c-45a2-ad62-f3f2a9e90d76",
+      "migrations_dir": "./cloudflare/migrations"
+    }
+  ],
+  "vars": {
+    "WORDPRESS_PROPERTIES_CPT_SLUG": "propiedad",
+    "WORDPRESS_SET_FEATURED_IMAGE": "true",
+    "WORDPRESS_UPLOAD_TIMEOUT_MS": "30000",
+    "GOOGLE_PEOPLE_REDIRECT_BASE_URL": "https://crm-practicas-dashboard.yugueros.workers.dev",
+    "GOOGLE_PEOPLE_SCOPES": "https://www.googleapis.com/auth/contacts.readonly",
+    "GOOGLE_PEOPLE_SYNC_PAGE_SIZE": "500"
+  }
+}

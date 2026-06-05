@@ -1,0 +1,361 @@
+{
+  "table_name": "Propiedades",
+  "primary_field_name": "referencia",
+  "recommended_fields": [
+    {
+      "name": "referencia",
+      "type": "text",
+      "description": "Referencia interna o del portal. Campo principal de la tabla."
+    },
+    {
+      "name": "titulo",
+      "type": "text",
+      "description": "Titulo comercial de la propiedad."
+    },
+    {
+      "name": "operacion",
+      "type": "single_select",
+      "description": "Tipo de operacion comercial.",
+      "select_options": [
+        { "value": "Venta", "color": "green" },
+        { "value": "Alquiler", "color": "blue" },
+        { "value": "Traspaso", "color": "orange" },
+        { "value": "Desconocido", "color": "gray" }
+      ]
+    },
+    {
+      "name": "tipo_inmueble",
+      "type": "single_select",
+      "description": "Tipo de inmueble normalizado.",
+      "select_options": [
+        { "value": "Piso", "color": "blue" },
+        { "value": "Chalet", "color": "green" },
+        { "value": "Local", "color": "orange" },
+        { "value": "Terreno", "color": "brown" },
+        { "value": "Garaje", "color": "dark-gray" },
+        { "value": "Otro", "color": "purple" },
+        { "value": "Sin tipo", "color": "gray" }
+      ]
+    },
+    {
+      "name": "estado_publicacion",
+      "type": "single_select",
+      "description": "Estado operativo de la ficha.",
+      "select_options": [
+        { "value": "Activa", "color": "green" },
+        { "value": "Reservada", "color": "orange" },
+        { "value": "Vendida", "color": "red" },
+        { "value": "Alquilada", "color": "blue" },
+        { "value": "Borrador", "color": "gray" }
+      ]
+    },
+    {
+      "name": "precio",
+      "type": "number",
+      "description": "Precio publicado sin simbolo de moneda.",
+      "number_decimal_places": 0,
+      "number_negative": false
+    },
+    {
+      "name": "precio_m2",
+      "type": "number",
+      "description": "Precio por metro cuadrado.",
+      "number_decimal_places": 0,
+      "number_negative": false
+    },
+    {
+      "name": "superficie_construida_m2",
+      "type": "number",
+      "description": "Metros cuadrados construidos.",
+      "number_decimal_places": 0,
+      "number_negative": false
+    },
+    {
+      "name": "superficie_util_m2",
+      "type": "number",
+      "description": "Metros cuadrados utiles.",
+      "number_decimal_places": 0,
+      "number_negative": false
+    },
+    {
+      "name": "habitaciones",
+      "type": "number",
+      "description": "Numero de habitaciones.",
+      "number_decimal_places": 0,
+      "number_negative": false
+    },
+    {
+      "name": "banos",
+      "type": "number",
+      "description": "Numero de banos.",
+      "number_decimal_places": 0,
+      "number_negative": false
+    },
+    {
+      "name": "planta",
+      "type": "number",
+      "description": "Planta del inmueble cuando aplica.",
+      "number_decimal_places": 0
+    },
+    {
+      "name": "exterior",
+      "type": "boolean",
+      "description": "Indica si la propiedad es exterior.",
+      "boolean_default": false
+    },
+    {
+      "name": "ascensor",
+      "type": "boolean",
+      "description": "Indica si tiene ascensor.",
+      "boolean_default": false
+    },
+    {
+      "name": "garaje",
+      "type": "boolean",
+      "description": "Indica si tiene garaje.",
+      "boolean_default": false
+    },
+    {
+      "name": "garaje_incluido_precio",
+      "type": "boolean",
+      "description": "Indica si el garaje esta incluido en el precio.",
+      "boolean_default": false
+    },
+    {
+      "name": "trastero",
+      "type": "boolean",
+      "description": "Indica si tiene trastero.",
+      "boolean_default": false
+    },
+    {
+      "name": "terraza",
+      "type": "boolean",
+      "description": "Indica si tiene terraza.",
+      "boolean_default": false
+    },
+    {
+      "name": "balcon",
+      "type": "boolean",
+      "description": "Indica si tiene balcon.",
+      "boolean_default": false
+    },
+    {
+      "name": "jardin",
+      "type": "boolean",
+      "description": "Indica si tiene jardin o zona verde.",
+      "boolean_default": false
+    },
+    {
+      "name": "amueblado",
+      "type": "boolean",
+      "description": "Indica si la propiedad se publica como amueblada.",
+      "boolean_default": false
+    },
+    {
+      "name": "armarios_empotrados",
+      "type": "boolean",
+      "description": "Indica si tiene armarios empotrados.",
+      "boolean_default": false
+    },
+    {
+      "name": "estado_vivienda",
+      "type": "single_select",
+      "description": "Estado fisico o comercial del inmueble.",
+      "select_options": [
+        { "value": "Obra nueva", "color": "green" },
+        { "value": "Buen estado", "color": "blue" },
+        { "value": "A reformar", "color": "orange" },
+        { "value": "Desconocido", "color": "gray" }
+      ]
+    },
+    {
+      "name": "orientacion",
+      "type": "text",
+      "description": "Orientacion indicada en la ficha."
+    },
+    {
+      "name": "calefaccion_tipo",
+      "type": "single_select",
+      "description": "Tipo de calefaccion.",
+      "select_options": [
+        { "value": "Individual", "color": "blue" },
+        { "value": "Central", "color": "green" },
+        { "value": "Sin calefaccion", "color": "gray" },
+        { "value": "Desconocido", "color": "gray" }
+      ]
+    },
+    {
+      "name": "calefaccion_combustible",
+      "type": "single_select",
+      "description": "Combustible o fuente de energia de la calefaccion.",
+      "select_options": [
+        { "value": "Gas natural", "color": "green" },
+        { "value": "Gasoil", "color": "orange" },
+        { "value": "Electrica", "color": "blue" },
+        { "value": "Aerotermia", "color": "purple" },
+        { "value": "Desconocido", "color": "gray" }
+      ]
+    },
+    {
+      "name": "gastos_comunidad_mes",
+      "type": "number",
+      "description": "Gastos de comunidad mensuales.",
+      "number_decimal_places": 2,
+      "number_negative": false
+    },
+    {
+      "name": "certificado_energetico_estado",
+      "type": "single_select",
+      "description": "Estado del certificado energetico.",
+      "select_options": [
+        { "value": "Pendiente", "color": "orange" },
+        { "value": "Disponible", "color": "green" },
+        { "value": "Exento", "color": "gray" },
+        { "value": "Desconocido", "color": "gray" }
+      ]
+    },
+    {
+      "name": "patio",
+      "type": "boolean",
+      "description": "Indica si tiene patio.",
+      "boolean_default": false
+    },
+    {
+      "name": "caracteristicas_destacadas",
+      "type": "long_text",
+      "description": "Lista de etiquetas descriptivas visibles en la ficha publica. Usar para detalles no filtrables como suelo, cocina, vistas, servicios cercanos o entorno."
+    },
+    {
+      "name": "direccion",
+      "type": "text",
+      "description": "Direccion o ubicacion visible."
+    },
+    {
+      "name": "barrio",
+      "type": "text",
+      "description": "Barrio o area."
+    },
+    {
+      "name": "ciudad",
+      "type": "text",
+      "description": "Ciudad o municipio."
+    },
+    {
+      "name": "provincia",
+      "type": "text",
+      "description": "Provincia."
+    },
+    {
+      "name": "zona_texto",
+      "type": "text",
+      "description": "Zona, referencia o texto libre de ubicacion."
+    },
+    {
+      "name": "descripcion",
+      "type": "long_text",
+      "description": "Descripcion comercial completa de la ficha."
+    },
+    {
+      "name": "url_publica",
+      "type": "url",
+      "description": "URL publica de la propiedad."
+    },
+    {
+      "name": "fuente",
+      "type": "text",
+      "description": "Portal o web de origen."
+    },
+    {
+      "name": "fecha_actualizacion_portal",
+      "type": "date",
+      "description": "Fecha visible de actualizacion en el portal.",
+      "date_format": "ISO",
+      "date_include_time": false
+    },
+    {
+      "name": "multimedia_fotos_count",
+      "type": "number",
+      "description": "Numero de fotos detectadas.",
+      "number_decimal_places": 0,
+      "number_negative": false
+    },
+    {
+      "name": "tiene_plano",
+      "type": "boolean",
+      "description": "Indica si la ficha tiene plano.",
+      "boolean_default": false
+    },
+    {
+      "name": "tiene_video",
+      "type": "boolean",
+      "description": "Indica si la ficha tiene video.",
+      "boolean_default": false
+    },
+    {
+      "name": "tiene_tour_virtual",
+      "type": "boolean",
+      "description": "Indica si la ficha tiene tour virtual.",
+      "boolean_default": false
+    },
+    {
+      "name": "ultima_sync",
+      "type": "date",
+      "description": "Ultima sincronizacion o revision automatica.",
+      "date_format": "ISO",
+      "date_include_time": true,
+      "date_time_format": "24"
+    },
+    {
+      "name": "needs_review",
+      "type": "boolean",
+      "description": "Marca propiedades con datos incompletos o dudosos.",
+      "boolean_default": false
+    },
+    {
+      "name": "review_reason",
+      "type": "long_text",
+      "description": "Motivo por el que la propiedad requiere revision."
+    },
+    {
+      "name": "wordpress_post_id",
+      "type": "number",
+      "description": "ID del post o custom post type creado en WordPress para esta propiedad.",
+      "number_decimal_places": 0,
+      "number_negative": false
+    },
+    {
+      "name": "wordpress_url",
+      "type": "url",
+      "description": "URL publica final en WordPress."
+    },
+    {
+      "name": "imagenes_urls",
+      "type": "long_text",
+      "description": "Lista de URLs de imagen origen, una por linea, para que n8n las suba a la galeria de WordPress."
+    },
+    {
+      "name": "wordpress_media_ids",
+      "type": "long_text",
+      "description": "IDs de adjuntos de WordPress subidos desde el dashboard, uno por linea, para asociarlos a la galeria ACF."
+    },
+    {
+      "name": "sync_wordpress",
+      "type": "boolean",
+      "description": "Activo para propiedades guardadas desde el dashboard; la sincronizacion con WordPress se intenta siempre.",
+      "boolean_default": false
+    },
+    {
+      "name": "last_wordpress_sync",
+      "type": "date",
+      "description": "Fecha y hora de la ultima sincronizacion completada hacia WordPress.",
+      "date_format": "ISO",
+      "date_include_time": true,
+      "date_time_format": "24"
+    },
+    {
+      "name": "wordpress_sync_error",
+      "type": "long_text",
+      "description": "Ultimo error devuelto por la sincronizacion con WordPress."
+    }
+  ]
+}

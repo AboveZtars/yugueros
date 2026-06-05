@@ -1,0 +1,148 @@
+{
+  "table_name": "Clientes",
+  "primary_field_name": "nombre_origen_excel",
+  "recommended_fields": [
+    {
+      "name": "nombre_origen_excel",
+      "type": "text",
+      "description": "Campo primario de Baserow. Resumen textual del valor original de Nombre."
+    },
+    {
+      "name": "nombre_origen_excel_raw",
+      "type": "long_text",
+      "description": "Valor literal completo del campo Nombre en el Excel."
+    },
+    {
+      "name": "nombre_completo",
+      "type": "text",
+      "description": "Nombre del contacto cuando se puede separar del texto operativo."
+    },
+    {
+      "name": "telefono_1",
+      "type": "phone_number",
+      "description": "Telefono principal normalizado."
+    },
+    {
+      "name": "telefono_2",
+      "type": "phone_number",
+      "description": "Segundo telefono solo si parece un telefono valido."
+    },
+    {
+      "name": "email",
+      "type": "email",
+      "description": "Email del contacto si existe."
+    },
+    {
+      "name": "categoria_cliente",
+      "type": "single_select",
+      "description": "Categoria comercial derivada o importada.",
+      "select_options": [
+        { "value": "Comprador", "color": "blue" },
+        { "value": "Vendedor", "color": "red" },
+        { "value": "Alquiler", "color": "green" },
+        { "value": "Otros", "color": "orange" },
+        { "value": "Desconocido", "color": "gray" }
+      ]
+    },
+    {
+      "name": "rol_detectado",
+      "type": "single_select",
+      "description": "Rol o intencion detectada en la fila.",
+      "select_options": [
+        { "value": "Interesado", "color": "blue" },
+        { "value": "Propietario", "color": "red" },
+        { "value": "Cliente", "color": "purple" },
+        { "value": "Inmobiliaria", "color": "dark-blue" },
+        { "value": "Lead", "color": "green" },
+        { "value": "Otro", "color": "gray" }
+      ]
+    },
+    {
+      "name": "tipo_inmueble",
+      "type": "single_select",
+      "description": "Tipo de inmueble limpio cuando se detecta.",
+      "select_options": [
+        { "value": "Piso", "color": "blue" },
+        { "value": "Chalet", "color": "green" },
+        { "value": "Local", "color": "orange" },
+        { "value": "Terreno", "color": "brown" },
+        { "value": "Otro", "color": "purple" },
+        { "value": "Sin tipo", "color": "gray" }
+      ]
+    },
+    {
+      "name": "zona_o_referencia_texto",
+      "type": "text",
+      "description": "Zona, calle o referencia textual cuando se puede aislar."
+    },
+    {
+      "name": "organizacion",
+      "type": "text",
+      "description": "Organizacion o empresa asociada."
+    },
+    {
+      "name": "fuente",
+      "type": "text",
+      "description": "Portal, canal o fuente detectada."
+    },
+    {
+      "name": "notas",
+      "type": "long_text",
+      "description": "Notas unificadas desde columnas de texto libre."
+    },
+    {
+      "name": "ano_origen",
+      "type": "text",
+      "description": "Ano de origen si aparece y no se valida aun como entero limpio."
+    },
+    {
+      "name": "origen_importacion",
+      "type": "text",
+      "description": "Archivo 1, Archivo 2 u otro origen."
+    },
+    {
+      "name": "telefono_2_raw_excel",
+      "type": "text",
+      "description": "Valor bruto original de Telefono 2."
+    },
+    {
+      "name": "tipo_inmueble_raw_excel",
+      "type": "text",
+      "description": "Valor bruto original de Tipo Inmueble."
+    },
+    {
+      "name": "categoria_raw_excel",
+      "type": "text",
+      "description": "Valor bruto original de Categoria."
+    },
+    {
+      "name": "needs_review",
+      "type": "boolean",
+      "description": "Marca filas ambiguas o con parseo dudoso.",
+      "boolean_default": false
+    },
+    {
+      "name": "review_reason",
+      "type": "long_text",
+      "description": "Motivo textual por el que la fila requiere revision."
+    },
+    {
+      "name": "hash_dedupe",
+      "type": "text",
+      "description": "Hash tecnico para deduplicacion."
+    },
+    {
+      "name": "excel_row_number",
+      "type": "text",
+      "description": "Numero de fila original del Excel."
+    },
+    {
+      "name": "fecha_importacion",
+      "type": "date",
+      "description": "Fecha de importacion o generacion del CSV.",
+      "date_format": "ISO",
+      "date_include_time": true,
+      "date_time_format": "24"
+    }
+  ]
+}
